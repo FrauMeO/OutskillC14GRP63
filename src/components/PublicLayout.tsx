@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { copyrightLine, postalAddress } from '../lib/company';
 import { foundersLine } from '../lib/about';
 import { CANONICAL_DESCRIPTION, SIGNATURE } from '../lib/brandCopy';
+import PrivacyCard from './PrivacyCard';
 
 const linkClass =
   'inline-flex min-h-11 items-center rounded-md px-3 font-semibold text-spruce underline-offset-4 hover:underline';
@@ -100,6 +101,7 @@ export default function PublicLayout({ title, children }: { title: string; child
           <p className="mt-4 text-base italic text-moss">{SIGNATURE}</p>
         </div>
       </footer>
+      <PrivacyCard />
     </div>
   );
 }
