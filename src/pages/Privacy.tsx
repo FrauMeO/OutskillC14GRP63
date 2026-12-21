@@ -322,7 +322,8 @@ export default function Privacy({ focus }: { focus?: string } = {}) {
           <p>
             Our app does not set cookies of its own. Your browser keeps your sign-in session so you stay signed in. That is strictly
             necessary, and it is removed when you sign out. If you answer the question about AI help, your browser also keeps that one
-            answer (yes or no, with the date), so we do not ask again.
+            answer (yes or no, with the date), so we do not ask again. If you close the small privacy note on our public pages, your
+            browser keeps that too (with the date), so the note does not come back.
           </p>
           <p>
             Build Your Pillars does not contain advertising, analytics or tracking tools. Our website host and the outside services

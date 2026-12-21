@@ -5,6 +5,7 @@ import { COMPANY, copyrightLine } from '../lib/company';
 import { CONTACT_EMAIL } from '../lib/waitlist';
 import { FOOTER_FOUNDERS } from '../lib/about';
 import { CANONICAL_DESCRIPTION, FOOTER_SIGNATURE } from '../lib/brandCopy';
+import PrivacyCard from './PrivacyCard';
 
 const linkClass =
   'inline-flex min-h-11 items-center rounded-md px-3 font-semibold text-spruce underline-offset-4 hover:underline';
@@ -139,6 +140,7 @@ export default function PublicLayout({ title, children }: { title: string; child
           </div>
         </div>
       </footer>
+      <PrivacyCard />
     </div>
   );
 }
