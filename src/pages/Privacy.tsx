@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import PublicLayout from '../components/PublicLayout';
+import HowWeWork from '../components/HowWeWork';
 import { routeTitle } from '../lib/siteMeta';
 import { CONTACT_EMAIL } from '../lib/waitlist';
 import { COMPANY, postalAddress } from '../lib/company';
@@ -44,7 +45,14 @@ const mail = (
   </a>
 );
 
-export default function Privacy() {
+export default function Privacy({ focus }: { focus?: string } = {}) {
+  const { hash } = useLocation();
+  // Open at "How we work" when arriving from /terms or a #how-we-work link.
+  const target = focus ?? (hash ? hash.slice(1) : undefined);
+  useEffect(() => {
+    if (target) document.getElementById(target)?.scrollIntoView();
+  }, [target]);
+
   return (
     <PublicLayout title={routeTitle('/privacy')}>
       <article className="mx-auto max-w-2xl px-4 py-12 sm:px-6 sm:py-16">
@@ -314,7 +322,8 @@ export default function Privacy() {
           <p>
             Our app does not set cookies of its own. Your browser keeps your sign-in session so you stay signed in. That is strictly
             necessary, and it is removed when you sign out. If you answer the question about AI help, your browser also keeps that one
-            answer (yes or no, with the date), so we do not ask again.
+            answer (yes or no, with the date), so we do not ask again. If you close the small privacy note on our public pages, your
+            browser keeps that too (with the date), so the note does not come back.
           </p>
           <p>
             Build Your Pillars does not contain advertising, analytics or tracking tools. Our website host and the outside services
@@ -361,10 +370,9 @@ export default function Privacy() {
           </p>
         </Section>
 
+        <HowWeWork />
+
         <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Link to="/terms" className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4">
-            Read the terms of use
-          </Link>
           <Link to="/" className="inline-flex min-h-12 items-center font-semibold underline underline-offset-4">
             Back to the start
           </Link>
